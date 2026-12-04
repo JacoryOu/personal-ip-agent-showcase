@@ -83,6 +83,7 @@ Agent 之间通过 Pydantic 对象、数据库行与服务调用传递数据。�
 - 情节记忆检索（`memory_retrieval.retrieve_relevant_stories`）是**混合**打分：`0.5 * 词法重合 + 0.5 * cos(embedding) + confidence*0.1`。词法一侧对中文做关键词 / bigram / trigram 匹配。
 - **没有**学习式重排器，**没有**向量数据库；相似度是存储 embedding 上的普通余弦。
 - 上下文装配在只读会话上进行；写入路径独立。
+- **2026-12 私有开发基线补充（`06e9db2`）**：本公开快照在早期基线上仅预留了可空 `bytes` 字段而尚未接入写入路径；私有基线 `06e9db2` 已补齐 `DNARecord.embedding`（迁移 0004）及按规范化内容哈希 `trait_key`（`sha256(dimension + normalized_statement)`）独立建表的 `cognitive_trait_embeddings`（迁移 0005，避免画像重建生成新 `uuid4` 导致孤儿向量），用标准库 `array('f')` 替代未声明的 `numpy`，复用 `ModelGateway` 凭证解析与可配置 `OPENAI_EMBEDDING_MODEL`，并在模型切换导致维度变化时对告警去重与按模型重算。
 
 ## 6. 只读数据库引擎（仅 Agent 读路径）
 

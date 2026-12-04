@@ -175,6 +175,9 @@ These are all traceable to code; pick the ones you can defend in an interview.
     and the contracts work. It is not a statement about model quality,
     production readiness, or real-user behaviour. Performance, latency, cost,
     reliability and business outcomes are **unmeasured**.
+  - Verified against private dev baseline `06e9db2` (`2026-12`, `feat/real-closed-loop`):
+    - Clarified project origin as a solo original project targeting creator/technical-writing pain points (not a commercial contract).
+    - Diagnosed and fixed the silent constant `+0.0500` semantic zero-contribution bug (`cognitive_trait_embeddings` keyed by content-hash `trait_key`, stdlib `array('f')`, unified gateway embedding credentials), then verified a full two-round closed loop with DashScope `qwen-plus` + `text-embedding-v4`: Round-2 assembled `8/8` hits with distinct semantic offsets `0.2018–0.3936` (cosine `0.336–0.656`, viewpoint stance ranked #1 at `0.6527`); private repo suite reached **`2,362 passed, 12 skipped`**, governance gates **`9/9 PASS`**.
 - Rule-based viral-rubric benchmark against 43 human-labeled samples
   (code thresholds: MAE <= 0.8, exact match >= 0.60).
   - Caveat you must understand before claiming it: it measures whether the

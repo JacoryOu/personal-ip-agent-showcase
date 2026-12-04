@@ -8,13 +8,13 @@ repeated AI pipeline:
 **topic -> two divergent outlines (A/B) -> full draft -> user edits ->
 diff-based Thinking-DNA extraction -> profile evolution -> multi-platform output**
 
-This is a **desensitized showcase copy**. See `PROVENANCE.md` for what was removed
-and what still needs confirmation.
+- **Project origin**: A **personal original showcase project** (not a commercial outsourcing contract) built around real writing/creator pain points: repeatedly pasting style instructions in fresh chats, full-draft drift with heavy "AI-speak", and edit preferences never feeding back into future runs.
 
-> Status honesty note: this repository is a local development project. It is
-> **not** deployed to production, has **no** real users, and has **no** measured
-> performance or business metrics. Only test-suite numbers reported in
-> `docs/evaluation.md` are real; everything else is "not measured".
+This repository is the **2026-10-15 desensitized public code snapshot** (`1010 passed / 3 skipped`). See `PROVENANCE.md` for what was removed and what still needs confirmation.
+
+> **2026-12 Real Vector Closed-Loop Upgrade (private dev baseline `feat/real-closed-loop` `06e9db2`)**: Beyond this public snapshot, the private development repository completed end-to-end semantic vector persistence and live remote-model verification — replacing undeclared `numpy` with stdlib `array('f')`, adding `DNARecord.embedding` (Alembic 0004) and content-hash `trait_key` table `cognitive_trait_embeddings` (Alembic 0005), unifying `OPENAI_EMBEDDING_MODEL` with `ModelGateway` credentials, and running a live two-round DashScope (`qwen-plus` + `text-embedding-v4`) closed loop (`8/8` Round-2 hits with distinct semantic offsets `0.2018–0.3936`, cosines `0.336–0.656`, supplemented viewpoint ranked #1 at `0.6527`; private suite **`2,362 passed, 12 skipped`**, governance gates **`9/9 PASS`**). Still not deployed with commercial user traffic; `0.4/0.6` hybrid weights remain uncalibrated constants.
+
+> Status honesty note: this repository is a local development project. It is **not** deployed to commercial production and has **no** real user traffic. See `docs/evaluation.md` Section 0 (this snapshot) and Section 0.1 (`06e9db2` private dev baseline); everything else is "not measured".
 
 ## What it actually does (code-verified)
 
@@ -199,8 +199,12 @@ fine-tuning.
   assembly is physically read-only. Draft archiving and the Diff/DNA evolution
   flow are intentionally writable.
 - **Five missing imports / helper definitions were fixed on 2026-10-15**
-  (previously 17 failures; the fix path was 17 -> 12 -> 0). The full suite is
-  now `1010 passed / 3 skipped`; see `docs/evaluation.md`.
+  (previously 17 failures; the fix path was 17 -> 12 -> 0). This public
+  snapshot passes `1010 passed / 3 skipped`, while private dev baseline `06e9db2`
+  reached `2,362 passed / 12 skipped` (`9/9` gates) with live `qwen-plus` +
+  `text-embedding-v4` closed-loop verification; see `docs/evaluation.md`.
+- **Pre-migration rows do not auto-backfill embeddings** and `0.4/0.6` hybrid
+  weights remain uncalibrated against a human-labeled retrieval benchmark.
 - **WeChat chat-record import: not found in the repository.** Do not assume it
   exists.
 - **No multi-platform auto-publishing.** Only local formatting/preview.

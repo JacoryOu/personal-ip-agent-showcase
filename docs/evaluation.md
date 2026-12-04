@@ -17,6 +17,17 @@ cd <repo-root>
 1010 passed, 3 skipped, 86 warnings in 67.89s
 ```
 
+## 0.1 2026-12 私有开发基线真实向量闭环实测（`feat/real-closed-loop` `06e9db2`）
+
+本公开仓库保留的是 2026-10-15 脱敏代码快照；在其后的私有开发分支 `feat/real-closed-loop`（`06e9db2`）上，团队完成了语义向量落库与真实远程模型全链路闭环验收：
+
+- **定位并修复“假语义闭环”**：早期全链路仅能靠词法与固定置信度加成（`+0.0500` 恒定偏移），语义项 `0.6 * sem` 恒为 0。升级后新建 `cognitive_trait_embeddings` 表按内容哈希 `trait_key` 独立存储 1024 维向量，使用标准库 `array('f')` 与可配置 `OPENAI_EMBEDDING_MODEL`。
+- **真实远程模型两轮闭环结果**（百炼 `qwen-plus` + `text-embedding-v4`，证据存私有库 `docs/audit/real_closed_loop_result.json`）：
+  - 第 1 轮完成选题→大纲→草稿（3495 字符）→改稿与观点表态→DNA 提取写入 `DNARecord` 与 `cognitive_trait_embeddings`。
+  - 第 2 轮同主题生成装配进全部 `8/8` 命中特征，实测 8 个互异语义偏移 **`0.2018–0.3936`**（`mean_offset = 0.2461`，反算余弦贡献 **`0.336–0.656`**），补充的架构观点特征以 **`0.6527`** 跃居排序首位。
+- **私有仓库回归与门禁**：`pytest tests -q` 达成 **`2,362 passed, 12 skipped`**；`run_gates --base main` 达成 **`9/9 PASS`**。
+- **诚实遗留边界**：迁移前存量老数据不自动批量回填；`0.4/0.6` 混合检索权重尚未经人工标注校准；故事检索 `_cosine_similarity` 导入路径仍需按同口径确认；无商用线上生产流量。
+
 ## 1. 旧的“18 项失败”是什么，为什么当时还有失败
 
 早期版本的本文件记录过 `992 passed / 18 failed / 3 skipped / 97 warnings`。需要说明清楚：
@@ -131,7 +142,7 @@ cd <repo-root>
 
 - 初稿质量、幻觉率、多次运行一致性（n = 1，且模型输出非确定性）。
 - 延迟、token 成本、吞吐。
-- 「人工编辑全文 → `diff_agent` 双版本比对」的完整路径（仅 Mock）。
+- 第 8 节为 2026-10-15 快照记录；私有基线 `06e9db2` 已于 2026-12 在 `qwen-plus` + `text-embedding-v4` 上补全第 1 轮改稿提取到第 2 轮语义检索回流的全链路真实验证（见第 0.1 节）。
 - 真实 PostgreSQL 下的行为。
 - 受限令牌沙盒下的 Skill 执行。
 - 本次运行的任何多用户 / 鉴权隔离行为（`AUTH_REQUIRED=false`）。
